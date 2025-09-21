@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Profile Dropdown</title>
+<style>
+  body { font-family: Arial; background:#f3f4f6; margin:0; padding:0; }
+  .navbar { background:#fff; padding:10px 20px; box-shadow:0 2px 5px rgba(0,0,0,0.1); display:flex; justify-content:flex-end; position:relative; }
+  .profile-btn { display:flex; align-items:center; gap:8px; padding:8px 12px; background:#3b82f6; color:white; border:none; border-radius:5px; cursor:pointer; }
+  .profile-btn img { width:30px; height:30px; border-radius:50%; }
+
+  .profile-dropdown { display:none; position:absolute; top:50px; right:20px; width:350px; background:white; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2); padding:15px; z-index:100; }
+  .profile-info { display:flex; align-items:center; gap:15px; }
+  .profile-info img { width:80px; height:80px; border-radius:50%; object-fit:cover; }
+  .profile-details { text-align:left; flex:1; }
+  .profile-details h2, .profile-details p { margin:5px 0; font-size:14px; }
+
+  .btn { margin-top:10px; padding:8px 12px; width:100%; border:none; border-radius:5px; cursor:pointer; font-weight:bold; }
+  .edit-btn { background:#3b82f6; color:white; }
+  .logout-btn { background:#ef4444; color:white; margin-top:5px; }
+
+  .edit-options { display:none; margin-top:10px; text-align:left; }
+  .edit-options label { display:block; margin-top:5px; font-size:14px; }
+  .edit-options input { width:95%; padding:6px; margin-top:2px; border-radius:5px; border:1px solid #ccc; }
+  .save-btn { margin-top:10px; width:100%; background:#10b981; color:white; border:none; border-radius:5px; padding:8px; cursor:pointer; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <button class="profile-btn" id="profileBtn">
+    <img id="navAvatar" src="C:\Users\91901\OneDrive\Pictures\Deepu.jpg" >
+    Profile
+  </button>
+</div>
+
+<div class="profile-dropdown" id="profileDropdown">
+  <div class="profile-info">
+    <img id="profileImage" src="C:\Users\91901\OneDrive\Pictures\Deepu.jpg" alt="Profile Image">
+    <div class="profile-details">
+      <h2 id="profileName">Deepu Chintala</h2>
+      <p id="profileUsername">Username: Chintala Deepu</p>
+      <p id="profileEmail">Email: chintaladeepu9@gmail.com</p>
+     
+    </div>
+  </div>
+
+  <button class="btn edit-btn" id="editBtn">Edit Profile</button>
+
+  <div class="edit-options" id="editOptions">
+    <label>Username: <input type="text" id="editUsername" value="Chintala Deepu"></label>
+    <label>Email: <input type="email" id="editEmail" value="chintaladeepu9@gmail.com"></label>
+    <label>DOB: <input type="date" id="editDOB" value="2000-09-20"></label>
+    <label>Profile Picture: <input type="file" id="editImageFile" accept="image/*"></label>
+    <button class="save-btn" onclick="saveProfile()">Save</button>
+  </div>
+
+  <button class="btn logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<script>
+  const profileBtn = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+  const editBtn = document.getElementById('editBtn');
+  const editOptions = document.getElementById('editOptions');
+
+  const profileName = document.getElementById('profileName');
+  const profileUsername = document.getElementById('profileUsername');
+  const profileEmail = document.getElementById('profileEmail');
+  const profileDOB = document.getElementById('profileDOB');
+  const profileImage = document.getElementById('profileImage');
+  const navAvatar = document.getElementById('navAvatar');
+
+  const editUsername = document.getElementById('editUsername');
+  const editEmail = document.getElementById('editEmail');
+  const editDOB = document.getElementById('editDOB');
+  const editImageFile = document.getElementById('editImageFile');
+
+  profileBtn.addEventListener('click', () => {
+    profileDropdown.style.display = profileDropdown.style.display === 'block' ? 'none' : 'block';
+  });
+
+  editBtn.addEventListener('click', () => {
+    editOptions.style.display = editOptions.style.display === 'block' ? 'none' : 'block';
+  });
+
+  window.addEventListener('click', function(e) {
+    if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+      profileDropdown.style.display = 'none';
+      editOptions.style.display = 'none';
+    }
+  });
+
+  function logout() {
+    alert("Logged out successfully!");
+  }
+
+  function saveProfile() {
+    profileUsername.textContent = "Username: " + editUsername.value;
+    profileEmail.textContent = "Email: " + editEmail.value;
+    profileDOB.textContent = "DOB: " + editDOB.value;
+
+    const file = editImageFile.files[0];
+    if(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        profileImage.src = e.target.result;
+        navAvatar.src = e.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+
+    alert("Profile saved successfully!");
+    editOptions.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

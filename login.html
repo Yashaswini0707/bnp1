@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Firebase Auth</title>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBk0fKH2S0dm9aWhUV2eF75ZN2Z50o4Aqg",
+    authDomain: "bnphackathon-281c4.firebaseapp.com",
+    projectId: "bnphackathon-281c4",
+    storageBucket: "bnphackathon-281c4.firebasestorage.app",
+    messagingSenderId: "209209012415",
+    appId: "1:209209012415:web:562807423a1a3543f5160a",
+    measurementId: "G-17YQ0EZJN8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const loginForm = document.getElementById('login-form');
+      const userInfoDiv = document.getElementById('user-info');
+      const logoutBtn = document.getElementById('logout-btn');
+      const loginCard = document.getElementById('login-card');
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        signInWithEmailAndPassword(auth, email, password)
+          .then(() => {
+            alert('Login successful!');
+            loginForm.reset();
+          })
+          .catch((error) => {
+            alert('Error: ' + error.message);
+          });
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        signOut(auth);
+      });
+
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          userInfoDiv.textContent = `Logged in as: ${user.email}`;
+          logoutBtn.style.display = 'inline-block';
+          loginCard.style.display = 'none';
+        } else {
+          userInfoDiv.textContent = '';
+          logoutBtn.style.display = 'none';
+          loginCard.style.display = 'block';
+        }
+      });
+    });
+  </script>
+
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Card container */
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      box-shadow:
+        0 8px 32px 0 rgba(31, 38, 135, 0.37),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      width: 380px;
+      max-width: 100%;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.8s ease forwards;
+      position: relative;
+    }
+
+    /* Heading */
+    .card h2 {
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Form */
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      box-shadow: inset 2px 2px 5px rgba(255,255,255,0.2),
+                  inset -2px -2px 5px rgba(0,0,0,0.2);
+      transition: background 0.3s ease;
+    }
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder {
+      color: #ddd;
+    }
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 8px 2px #9b59b6;
+      color: #fff;
+    }
+
+    /* Button */
+    button {
+      padding: 15px 0;
+      border-radius: 12px;
+      border: none;
+      background: #9b59b6;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(155, 89, 182, 0.6);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    button:hover {
+      background: #8e44ad;
+      box-shadow: 0 6px 20px rgba(142, 68, 173, 0.8);
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Toggle link */
+    .toggle-link {
+      margin-top: 25px;
+      font-size: 0.95rem;
+      color: #dcd6f7;
+      user-select: none;
+    }
+    .toggle-link a {
+      color: #f8f8ff;
+      font-weight: 600;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+    .toggle-link a:hover {
+      color: #b39ddb;
+    }
+
+    /* User info */
+    #user-info {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      min-height: 1.5em;
+    }
+
+    /* Logout button */
+    #logout-btn {
+      margin-top: 15px;
+      padding: 12px 30px;
+      border-radius: 12px;
+      border: none;
+      background: #e74c3c;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.6);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      display: none;
+    }
+    #logout-btn:hover {
+      background: #c0392b;
+      box-shadow: 0 6px 20px rgba(192, 57, 43, 0.8);
+    }
+    #logout-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Fade in animation */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .card {
+        width: 90vw;
+        padding: 30px 20px;
+      }
+      .card h2 {
+        font-size: 1.8rem;
+      }
+      button {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="login-card" role="main" aria-label="Login form">
+    <h2>Login</h2>
+    <form id="login-form" novalidate>
+      <input type="email" id="login-email" placeholder="Email" required aria-required="true" aria-label="Email address" />
+      <input type="password" id="login-password" placeholder="Password" required aria-required="true" aria-label="Password" />
+      <button type="submit" aria-label="Login">Login</button>
+    </form>
+    <div class="toggle-link" aria-live="polite">
+      Don't have an account? <a href="signup.html" aria-label="Go to signup page">Sign Up</a>
+    </div>
+  </div>
+
+  <div id="user-info" role="region" aria-live="polite"></div>
+  <button id="logout-btn" aria-label="Logout">Logout</button>
+
+</body>
+</html>
